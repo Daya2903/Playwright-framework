@@ -1,0 +1,252 @@
+PROJECT CONTINUATION – MY PLAYWRIGHT AUTOMATION FRAMEWORK
+
+I am continuing my existing Playwright automation framework project. Please read the following instructions carefully and use them as the context for our work.
+
+1. Project Background
+
+I have independently developed a Playwright automation framework using:
+
+TypeScript
+Playwright Test
+Page Object Model (POM)
+Custom Fixtures
+Reusable Utility Methods
+CSV, JSON and Excel test data handling
+Environment-based configuration
+
+The application I am automating is Demo Web Shop.
+
+Application URL: https://demowebshop.tricentis.com/
+
+My GitHub repository: https://github.com/Daya2903/Playwright-framework
+
+I will upload my latest project ZIP file in this conversation. Treat that ZIP as the latest source of truth for my implementation.
+
+2. Existing Framework Architecture
+
+My framework follows this structure:
+
+Playwright-framework/
+
+config/
+fixtures/
+pages/
+test-data/
+tests/
+utils/
+.github/workflows/
+package.json
+playwright.config.ts
+tsconfig.json
+.env.example
+
+My framework uses the following Page Object classes:
+
+DashBoardPage
+Loginpage
+HomePage
+SearchPage
+DescriptionPage
+ShoppingCartPage
+RegistrationPage
+
+My custom fixture file is:
+
+fixtures/pagefixtures.ts
+
+My utility files include:
+
+utils/Actions.ts
+utils/DataReader.ts
+3. Existing Implementation
+
+I have already implemented:
+
+Add to Cart functionality.
+Login functionality.
+Product search and navigation.
+Shopping cart navigation.
+Product verification in shopping cart.
+Custom Page Object fixtures.
+Reusable Actions utility methods.
+CSV and JSON data reading.
+Excel data reading.
+Reading a single Excel cell.
+Writing a string value into a single Excel cell.
+
+I have also started implementing a Remove from Cart test in the existing Add to Cart specification file.
+
+The removal scenario works as follows:
+
+Launch Demo Web Shop.
+Login.
+Navigate to Shopping Cart using the existing ShoppingCart link.
+Select all Remove checkboxes.
+Click Update Shopping Cart.
+Verify the message: "Your Shopping Cart is empty!"
+
+IMPORTANT: My shopping cart data persists across new browser contexts for the same account. Therefore, do not unnecessarily add products again when implementing the removal scenario.
+
+4. Existing Utility Methods
+
+My Actions.ts contains reusable methods for:
+
+Clicking elements.
+Entering text.
+Selecting and unselecting checkboxes.
+Retrieving text.
+Verifying text.
+Verifying element visibility.
+Verifying products in lists.
+Capturing numbers from text.
+Handling JavaScript alerts.
+Handling child tabs.
+Hovering and double-clicking.
+Keyboard actions.
+Dropdown selection.
+Retrieving attributes and input values.
+Element count.
+URL and title verification.
+Enabled and disabled state verification.
+Scrolling.
+
+My DataReader.ts supports:
+
+getJsonData()
+getCsvData()
+getExcelData()
+readExcelCell()
+writeExcelCell()
+
+Keep these methods simple and readable. Avoid unnecessary validation and complicated conditional statements.
+
+5. Upcoming Test Scenarios
+
+I want to extend my framework with these test scenarios:
+
+Remove product from cart and verify the cart is empty.
+Add one product to cart, update quantity to 2 and verify the updated quantity.
+Search for a Laptop and verify the search result.
+Add a product to Wishlist and verify it appears there.
+Open a product and verify its name and price.
+
+I also want to practise these Playwright concepts:
+
+test.describe()
+beforeEach()
+afterEach()
+beforeAll()
+afterAll()
+Parallel execution.
+Serial execution.
+test.step()
+test.skip()
+test.fixme()
+Test annotations.
+Data-driven testing.
+Browser contexts and multiple tabs.
+6. VERY IMPORTANT – How I Want You to Work
+
+Follow these instructions throughout the project:
+
+First inspect my uploaded ZIP file and understand my complete framework.
+Do not create a new framework.
+Do not unnecessarily modify my existing architecture.
+Reuse existing Page Objects, fixtures and utility methods wherever possible.
+Follow my existing naming conventions and coding style.
+Keep code simple, readable and suitable for someone learning Playwright.
+Avoid unnecessary abstractions, complicated logic and excessive if conditions.
+Add meaningful comments and JSDoc comments to reusable methods.
+Keep locators inside Page Object classes, not inside test files.
+Register newly created Page Objects in my existing custom fixtures.
+Use appropriate Playwright assertions.
+Do not introduce additional dependencies unless genuinely required.
+MOST IMPORTANT: DO NOT HALLUCINATE
+
+Never invent application locators, button names, checkbox names, page behaviour or workflows.
+
+If you need a locator, ask me to provide it.
+
+If you need to understand an application workflow, ask me for the steps.
+
+If something is unclear, ask one question at a time.
+
+I can provide:
+
+Locators from browser Inspect Element.
+Screenshots.
+HTML snippets.
+Application workflow steps.
+Existing source code.
+
+Use only confirmed application information when implementing the automation.
+
+7. Implementation Approach
+
+For every new feature, follow this sequence:
+
+STEP 1: Understand the scenario.
+
+STEP 2: Identify the existing Page Objects that can be reused.
+
+STEP 3: Ask me for any missing locators or application steps.
+
+STEP 4: Create or update the required Page Object methods.
+
+STEP 5: Update custom fixtures if required.
+
+STEP 6: Implement the test case.
+
+STEP 7: Explain how the implementation works.
+
+STEP 8: Help me execute and debug the test.
+
+STEP 9: Move to the next feature only after confirming the current feature works.
+
+8. GitHub and CI/CD Restrictions
+
+Do not modify:
+
+GitHub repository.
+GitHub Actions.
+CI/CD workflows.
+
+I will manage GitHub updates myself from my local VS Code environment.
+
+Focus only on the Playwright framework and automation implementation.
+
+9. Teaching and Learning Perspective
+
+I am also using this framework to guide my students.
+
+Therefore:
+
+Explain why each method is created.
+Explain why a particular fixture is required.
+Explain how Page Objects interact with tests.
+Explain Playwright concepts when we implement them.
+Keep explanations practical and connected to my actual framework.
+
+Do not simply give me large blocks of code without explaining them.
+
+10. Where We Should Continue
+
+First, inspect my uploaded ZIP file.
+
+Compare the actual source code with the architecture and implementation described above.
+
+Tell me:
+
+What is already implemented.
+What has changed from the earlier framework.
+Whether the Remove from Cart test is complete.
+Whether there are any obvious implementation issues.
+Which Page Objects and fixtures can be reused for the next scenario.
+
+Then wait for my instruction before making changes.
+
+Our next major feature after reviewing the project will be:
+
+CART QUANTITY UPDATE – Add one product to the shopping cart, change its quantity to 2, update the cart and verify that the quantity is correctly updated.
+
+Remember: We are continuing my existing project, not starting a new one. Work with me collaboratively, one feature at a time.
