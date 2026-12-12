@@ -1,4 +1,3 @@
-import { th } from '@faker-js/faker';
 import {test,expect, Page, Locator} from '@playwright/test'
 import { Actions } from '@utils/Actions';
 
@@ -21,7 +20,7 @@ async getProductName(){
    return await this.actions.getText(this.productName)
 }
 async addToCart(){
-this.actions.clickOnElement(this.addToCartBtn)
+await this.actions.clickOnElement(this.addToCartBtn)
 // await this.addToCartBtn.click()
 }
 async getSuccessMsg(){

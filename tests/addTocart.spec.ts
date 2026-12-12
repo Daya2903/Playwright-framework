@@ -1,22 +1,22 @@
 import {test,expect} from '@fixtures/pagefixtures'
 import { getCsvData, getJsonData } from '@utils/DataReader';
 
-type productData={search:string,ProductName:string}
-const data=getJsonData<productData>('./test-data/product-data.json');
+type productData={Search:string,ProductName:string}
+// const data=getJsonData<productData>('./test-data/product-data.json');
 const csvData=getCsvData<productData[]>('./test-data/product-data.csv')
-
+//Implement the below method as well
 for (const details of csvData) {
-test(`search for ${details.search}`, async ({ page,DashBoardPage,LoginPage,HomePage,SearchPage,DescriptionPage,ShoppingCartPage }) => {
+test(`add ${details.Search} to cart`, async ({ page,DashBoardPage,LoginPage,HomePage,SearchPage,DescriptionPage,ShoppingCartPage }) => {
 await DashBoardPage.launch();
-DashBoardPage.clickLogin();
+await DashBoardPage.clickLogin();
 await LoginPage.login();
-await HomePage.searchforProduct(details.search);
+await HomePage.searchforProduct(details.Search);
 await HomePage.clickSearchBtn();
-if(details.search=='Laptop'){
+if(details.Search=='Laptop'){
     await SearchPage.clickLaptopLink()
-}else if(details.search=='Smartphone'){
+}else if(details.Search=='Smartphone'){
 await SearchPage.clickSmartPhoneLink();
-}else if(details.search=='Jeans'){
+}else if(details.Search=='Jeans'){
 await SearchPage.clickJeansLink()
 }
 
@@ -30,3 +30,13 @@ console.log(details.ProductName);
 
 
 });}
+// Remove all products from cart and verify the cart is empty.
+test('remove all products from cart', async ({DashBoardPage,LoginPage,DescriptionPage,ShoppingCartPage}) => {
+    await DashBoardPage.launch();
+    await DashBoardPage.clickLogin();
+    await LoginPage.login();
+    await DescriptionPage.clickShoppingCart();
+    await ShoppingCartPage.selectAllProductsForRemoval();
+    await ShoppingCartPage.clickUpdateCart();
+    await ShoppingCartPage.verifyEmptyCart();
+});
