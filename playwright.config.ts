@@ -22,8 +22,20 @@ export default defineConfig({
   retries: process.env.CI ? 2 : 0,
   /* Opt out of parallel tests on CI. */
   workers: process.env.CI ? 1 : undefined,
-  /* Reporter to use. See https://playwright.dev/docs/test-reporters */
-  reporter: 'html',
+  // Active report: Playwright's built-in HTML report.
+  // reporter: [['html', { outputFolder: 'playwright-report', open: 'never' }]],
+
+  // Uncomment one reporter option when you want to use it instead:
+  reporter: [
+  //   ['list'], // detailed terminal output
+  //   ['dot'], // compact terminal output
+  //   ['line'], // one updating terminal line
+  //   ['failures'], // show failures only
+  //   ['json', { outputFile: 'reports/results.json' }],
+  //   ['junit', { outputFile: 'reports/junit.xml' }],
+    ['./utils/CustomReporter.ts'], // your custom HTML report
+    ['allure-playwright', { resultsDir: 'allure-results' }],
+  ],
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
 
