@@ -1,38 +1,27 @@
-import { test, expect } from '@fixtures/pagefixtures';
+import { test, expect } from "@fixtures/pagefixtures";
 
-// SCENARIO:
-// Add one product to the shopping cart, update its quantity
-// to 2 and verify that the updated quantity is displayed.
+test("Update laptop quantity and verify the cart total", async ({DashBoardPage,LoginPage,HomePage,SearchPage,DescriptionPage,ShoppingCartPage,}) => {
+    
+  const searchTerm = "laptop";
+  const productName = "14.1-inch Laptop";
+  const quantity = 2;
 
-// TASK:
-// 1. Launch Demo Web Shop and log in.
-// 2. Search for a product and open its description page.
-// 3. Add the product to the shopping cart.
-// 4. Navigate to the shopping cart.
-// 5. Change the product quantity from 1 to 2.
-// 6. Click the Update Shopping Cart button.
-// 7. Verify that the product quantity is updated to 2.
+  await DashBoardPage.launch();
+  await DashBoardPage.clickLogin();
+  await LoginPage.login();
 
-// IMPLEMENTATION REQUIREMENTS:
-// 1. Create the required Page Object methods.
-// 2. Add a locator for the quantity textbox.
-// 3. Add a reusable method to update the quantity.
-// 4. Add a method to retrieve the updated quantity.
-// 5. Register new Page Objects in pagefixtures.ts if required.
-// 6. Use generic methods from Actions.ts.
-// 7. Use appropriate Playwright assertions.
+  await HomePage.searchforProduct(searchTerm);
+  await HomePage.clickSearchBtn();
+  await SearchPage.clickLaptopLink();
 
-// TEST:
-test('Update shopping cart quantity and verify the updated value', async ({
-    page,
-    DashBoardPage,
-    LoginPage,
-    HomePage,
-    SearchPage,
-    DescriptionPage,
-    ShoppingCartPage
-}) => {
+  await DescriptionPage.addToCart();
+  await DescriptionPage.clickShoppingCart();
 
-    // Implement your test here
+  await ShoppingCartPage.updateProductQuantity(productName, quantity);
+  await ShoppingCartPage.clickUpdateCart();
 
+  const unitPrice = await ShoppingCartPage.getProductUnitPrice(productName);
+  const total = await ShoppingCartPage.getProductTotal(productName);
+
+  expect(total).toBe(unitPrice * quantity);
 });
