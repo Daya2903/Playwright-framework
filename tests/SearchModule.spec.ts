@@ -1,3 +1,4 @@
+
 import { test, expect } from "@fixtures/pagefixtures";
 import { getCsvData } from "@utils/DataReader";
 
@@ -18,20 +19,34 @@ if (!product) {
   throw new Error(`No product data found for search term: ${selectedSearch}`);
 }
 
-test(`Search for ${product.ProductName} and verify the result`, async ({
-  DashBoardPage,
-  HomePage,
-  SearchPage,
-}) => {
-  await DashBoardPage.launch();
-  await HomePage.searchforProduct(product.Search);
-  await HomePage.clickSearchBtn();
+test.describe('Search module scenarios', () => {
 
-  await SearchPage.verifyProductSearchResult(product.ProductName);
+  test(`Search for ${product.ProductName} and verify the result @Smoke @Regression @P1 @Search`, async ({
+    DashBoardPage,
+    HomePage,
+    SearchPage,
+  }) => {
 
-  const actualPrice = await SearchPage.getProductSearchResultPrice(
-    product.ProductName
-  );
+    await test.step('Launch the browser and login to the application', async () => {
+      await DashBoardPage.launch();
+    });
 
-  expect(actualPrice).toBe(Number(product.Price));
+    await test.step('Search for product', async () => {
+      await HomePage.searchforProduct(product.Search);
+      await HomePage.clickSearchBtn();
+    });
+
+    await test.step('Verify the required product is displayed in search results', async () => {
+      await SearchPage.verifyProductSearchResult(product.ProductName);
+    });
+
+    await test.step('Verify the product price', async () => {
+      const actualPrice = await SearchPage.getProductSearchResultPrice(
+        product.ProductName
+      );
+
+      expect(actualPrice).toBe(Number(product.Price));
+    });
+
+  });
 });
