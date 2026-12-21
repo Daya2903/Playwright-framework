@@ -33,7 +33,7 @@ export default defineConfig({
   //   ['failures'], // show failures only
   //   ['json', { outputFile: 'reports/results.json' }],
   //   ['junit', { outputFile: 'reports/junit.xml' }],
-    ['./utils/CustomReporter.ts'], // your custom HTML report
+    // ['./utils/CustomReporter.ts'], // your custom HTML report
     ['allure-playwright', { resultsDir: 'allure-results' }],
   ],
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */

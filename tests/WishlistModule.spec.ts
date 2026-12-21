@@ -1,8 +1,14 @@
 import { test } from "@fixtures/pagefixtures";
 
 const productName = "Smartphone";
-
-test("Add smartphone to wishlist and verify it", async ({
+test.describe('Wishlist scenarios',()=>{
+  test.beforeEach(async({DashBoardPage,LoginPage})=>{
+    await DashBoardPage.launch()
+    await DashBoardPage.clickLogin()
+    await LoginPage.login()
+  })
+  test.describe.configure({mode:'serial'})
+test("Add smartphone to wishlist and verify it @Wishlist @Smoke", async ({
   DashBoardPage,
   LoginPage,
   HomePage,
@@ -10,9 +16,6 @@ test("Add smartphone to wishlist and verify it", async ({
   DescriptionPage,
   WishlistPage,
 }) => {
-  await DashBoardPage.launch();
-  await DashBoardPage.clickLogin();
-  await LoginPage.login();
 
   await HomePage.searchforProduct("smartphone");
   await HomePage.clickSearchBtn();
@@ -24,7 +27,7 @@ test("Add smartphone to wishlist and verify it", async ({
   await WishlistPage.verifyProductInWishlist(productName);
 });
 
-test("Move smartphone from wishlist to shopping cart", async ({
+test("Move smartphone from wishlist to shopping cart @Wishlist @Regression", async ({
   DashBoardPage,
   LoginPage,
   HomePage,
@@ -34,9 +37,6 @@ test("Move smartphone from wishlist to shopping cart", async ({
   ShoppingCartPage,
 }) => {
   // Set up the wishlist item so this test can run independently.
-  await DashBoardPage.launch();
-  await DashBoardPage.clickLogin();
-  await LoginPage.login();
 
   await HomePage.searchforProduct("smartphone");
   await HomePage.clickSearchBtn();
@@ -49,3 +49,4 @@ test("Move smartphone from wishlist to shopping cart", async ({
   await WishlistPage.moveProductToCart(productName);
   await ShoppingCartPage.verifyAllProductNames(productName);
 });
+})
