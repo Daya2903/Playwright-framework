@@ -1,32 +1,139 @@
-name: Playwright Tests
+# To run manually: go to your repo -> Actions -> Playwright Tests -> Run workflow -> choose the options -> Run.
+# Runs automatically on every push and pull request. UI tests and API tests run as two separate jobs.
+
+name: 🎭 Playwright Tests
 
 on:
   push:
-    branches: [main]
+    branches: [main, master]
   pull_request:
-    branches: [main]
+    branches: [main, master]
   workflow_dispatch:
+    inputs:
+      suite:
+        description: "What to run"
+        type: choice
+        options:
+          - all
+          - ui
+          - api
+        default: "all"
+      browser:
+        description: "Browser for the UI tests"
+        type: choice
+        options:
+          - chromium
+          - firefox
+          - webkit
+        default: "chromium"
+
+permissions:
+  contents: read
+
+env:
+  CI: "1"
+  # Change this if your UI test folder has a different name
+  UI_TESTS: tests/ui
+  # Values come from GitHub: Settings > Secrets and variables > Actions > Repository secrets
+  BASE_URL: ${{ secrets.BASE_URL }}
+  USER_EMAIL: ${{ secrets.USER_EMAIL }}
+  USER_PASSWORD: ${{ secrets.USER_PASSWORD }}
+  SHOPPERS_API_URL: ${{ secrets.SHOPPERS_API_URL }}
+  SHOPPERS_EMAIL: ${{ secrets.SHOPPERS_EMAIL }}
+  SHOPPERS_PASSWORD: ${{ secrets.SHOPPERS_PASSWORD }}
 
 jobs:
-  test:
+  # ------------------------------------------------------------
+  # UI tests (Demo Web Shop), run in a real browser
+  # ------------------------------------------------------------
+  ui-tests:
+    name: 🖥️ UI tests
+    if: ${{ github.event_name != 'workflow_dispatch' || github.event.inputs.suite == 'all' || github.event.inputs.suite == 'ui' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
+
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: 📥 Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: 🟢 Set up Node.js
+        uses: actions/setup-node@v4
         with:
           node-version: lts/*
-      - run: npm ci
-      - run: npx playwright install --with-deps
-      - run: npx playwright test
-        env:
-          CI: true
-          BASE_URL: ${{ secrets.BASE_URL }}
-          USER_EMAIL: ${{ secrets.USER_EMAIL }}
-          USER_PASSWORD: ${{ secrets.USER_PASSWORD }}
-      - uses: actions/upload-artifact@v4
+          cache: npm
+
+      - name: 📦 Install Dependencies
+        run: npm ci
+
+      - name: 🎭 Install Playwright Browser
+        run: npx playwright install --with-deps ${{ github.event.inputs.browser || 'chromium' }}
+
+      - name: 🔎 Check Variables (names only)
+        shell: bash
+        run: |
+          for v in BASE_URL USER_EMAIL USER_PASSWORD; do
+            if [ -n "${!v}" ]; then echo "$v is set"; else echo "$v is MISSING"; fi
+          done
+
+      - name: 🧪 Run UI Tests
+        shell: bash
+        run: npx playwright test "$UI_TESTS" --project=${{ github.event.inputs.browser || 'chromium' }}
+
+      - name: 📊 Upload UI Reports
         if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
         with:
-          name: playwright-report
-          path: playwright-report/
+          name: ui-reports
+          path: |
+            playwright-report/
+            allure-results/
+            custom-report/
+            test-results/
+          if-no-files-found: ignore
+          retention-days: 14
+
+  # ------------------------------------------------------------
+  # API tests (Shoppers Stack), no browser needed
+  # ------------------------------------------------------------
+  api-tests:
+    name: 🔌 API tests
+    if: ${{ github.event_name != 'workflow_dispatch' || github.event.inputs.suite == 'all' || github.event.inputs.suite == 'api' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: 📥 Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: 🟢 Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: npm
+
+      - name: 📦 Install Dependencies
+        run: npm ci
+
+      - name: 🔎 Check Variables (names only)
+        shell: bash
+        run: |
+          for v in SHOPPERS_API_URL SHOPPERS_EMAIL SHOPPERS_PASSWORD; do
+            if [ -n "${!v}" ]; then echo "$v is set"; else echo "$v is MISSING"; fi
+          done
+
+      - name: 🧪 Run API Tests
+        shell: bash
+        run: npx playwright test --project=shoppersstack-api
+
+      - name: 📊 Upload API Reports
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: api-reports
+          path: |
+            playwright-report/
+            allure-results/
+            custom-report/
+            test-results/
+          if-no-files-found: ignore
           retention-days: 14
