@@ -38,7 +38,7 @@ test.describe('Wishlist Module scenarios', () => {
     });
 
     await test.step('Click on the required product', async () => {
-      await SearchPage.clickSmartPhoneLink();
+      await SearchPage.clickProduct('Smartphone');
     });
 
     await test.step('Add the product to wishlist', async () => {
@@ -71,7 +71,7 @@ test.describe('Wishlist Module scenarios', () => {
     });
 
     await test.step('Click on the required product', async () => {
-      await SearchPage.clickSmartPhoneLink();
+      await SearchPage.clickProduct('Smartphone');
     });
 
     await test.step('Add the product to wishlist', async () => {

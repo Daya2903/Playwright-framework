@@ -1,5 +1,9 @@
 import {test,expect, Page, Locator} from '@playwright/test'
 import {Actions} from '@utils/Actions'
+/**
+ * It is the welcome page that will be displayed after launching the URL
+ * It contains navigation links for Registration Page, Login Page etc
+ */
 export class DashBoardPage{
 private readonly page:Page;
 private readonly loginLink:Locator;
