@@ -33,7 +33,7 @@ permissions:
 env:
   CI: "1"
   # Change this if your UI test folder has a different name
-  UI_TESTS: tests/ui
+  UI_TESTS:  Module|tests/ui/
   # Values come from GitHub: Settings > Secrets and variables > Actions > Repository secrets
   BASE_URL: ${{ secrets.BASE_URL }}
   USER_EMAIL: ${{ secrets.USER_EMAIL }}
