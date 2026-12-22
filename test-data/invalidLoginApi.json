@@ -1,0 +1,20 @@
+[
+  {
+    "name": "wrong password",
+    "email": "SHOPPERS_EMAIL_PLACEHOLDER",
+    "password": "DefinitelyWrongPassword!",
+    "expectedStatus": 400
+  },
+  {
+    "name": "unknown email",
+    "email": "unknown-api-user@example.com",
+    "password": "DefinitelyWrongPassword!",
+    "expectedStatus": 401
+  },
+  {
+    "name": "empty password",
+    "email": "SHOPPERS_EMAIL_PLACEHOLDER",
+    "password": "",
+    "expectedStatus": 400
+  }
+]

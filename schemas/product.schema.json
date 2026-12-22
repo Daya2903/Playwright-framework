@@ -1,0 +1,22 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Product",
+  "type": "object",
+  "required": ["brand", "category", "merchantId", "title", "type"],
+  "properties": {
+    "brand": { "type": "string" },
+    "category": { "type": "string" },
+    "merchantId": { "type": "integer" },
+    "title": { "type": "string" },
+    "type": { "type": "string" },
+    "productId": { "type": "integer" },
+    "description": { "type": "string" },
+    "name": { "type": "string" },
+    "offer": { "type": "number" },
+    "price": { "type": "number" },
+    "quantity": { "type": "integer" },
+    "rating": { "type": "number" },
+    "status": { "type": "string" },
+    "zoneId": { "type": "string" }
+  }
+}

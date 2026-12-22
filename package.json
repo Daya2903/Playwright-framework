@@ -3,7 +3,10 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
-  "scripts": {},
+  "scripts": {
+    "test:api": "playwright test --project=shoppersstack-api",
+    "test:ui": "playwright test --project=chromium"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",
@@ -21,6 +24,7 @@
   },
   "dependencies": {
     "@faker-js/faker": "^10.6.0",
+    "ajv": "^8.20.0",
     "csv-parse": "^7.0.3",
     "dotenv": "^18.0.10",
     "playwright-cli": "^0.262.0",
