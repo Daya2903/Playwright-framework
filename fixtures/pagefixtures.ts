@@ -7,6 +7,7 @@ import { SearchPage } from "@pages/SearchPage";
 import { DescriptionPage } from "@pages/DescriptionPage";
 import { ShoppingCartPage } from "@pages/ShoppingCartPage";
 import { WishlistPage } from "@pages/WishlistPage";
+import { ShopperApi } from "../api/ShopperApi";
 
 type FIXTURES = {
   LoginPage: Loginpage;
@@ -17,6 +18,7 @@ type FIXTURES = {
   DescriptionPage: DescriptionPage;
   ShoppingCartPage: ShoppingCartPage;
   WishlistPage: WishlistPage;
+  ShopperApi: ShopperApi;
 };
 
 export const test = base.extend<FIXTURES>({
@@ -43,6 +45,11 @@ export const test = base.extend<FIXTURES>({
   },
   WishlistPage: async ({ page }, use) => {
     await use(new WishlistPage(page));
+  },
+  ShopperApi: async ({ request }, use) => {
+    const shopperApi = new ShopperApi(request);
+    await shopperApi.login();
+    await use(shopperApi);
   },
 });
 

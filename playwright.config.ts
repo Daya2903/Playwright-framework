@@ -47,7 +47,7 @@ export default defineConfig({
     screenshot:'only-on-failure',
     video:'retry-with-video',
     viewport:{height:400,width:600},
-    headless:true
+    headless:!!process.env.CI
   },
 
   /* Configure projects for major browsers */
@@ -55,6 +55,16 @@ export default defineConfig({
     {
       name: 'chromium',
       use: { ...devices['Desktop Chrome'] },
+      testIgnore: '**/api/**',
+    },
+    {
+      name: 'shoppersstack-api',
+      testDir: './tests/api',
+      use: {
+        baseURL: ENV.apiUrl,
+        ignoreHTTPSErrors: true,
+        extraHTTPHeaders: { Accept: 'application/json' },
+      },
     },
 
     // {
