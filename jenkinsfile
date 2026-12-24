@@ -44,7 +44,7 @@ pipeline {
                         alwaysLinkToLastBuild: true,
                         keepAll: true,
                         reportDir: 'playwright-report',
-Page 5
+
 Jenkins for the Playwright Framework
                         reportFiles: 'index.html',
                         reportName: 'UI Report'
