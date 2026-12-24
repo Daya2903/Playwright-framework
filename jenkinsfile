@@ -1,0 +1,78 @@
+pipeline {
+    agent any
+    options {
+        timeout(time: 60, unit: 'MINUTES')
+        disableConcurrentBuilds()
+    }
+    parameters {
+        choice(name: 'SUITE', choices: ['all', 'ui', 'api'], description: 'What to run')
+    }
+    environment {
+        CI                = '1'
+        UI_TESTS          = 'tests/ui'
+        BASE_URL          = credentials('BASE_URL')
+        USER_EMAIL        = credentials('USER_EMAIL')
+        USER_PASSWORD     = credentials('USER_PASSWORD')
+        SHOPPERS_API_URL  = credentials('SHOPPERS_API_URL')
+        SHOPPERS_EMAIL    = credentials('SHOPPERS_EMAIL')
+        SHOPPERS_PASSWORD = credentials('SHOPPERS_PASSWORD')
+    }
+    stages {
+        stage('Checkout') {
+            steps {
+                checkout scm
+            }
+        }
+        stage('Install') {
+            steps {
+                bat 'node -v'
+                bat 'npm ci'
+                bat 'npx playwright install chromium'
+            }
+        }
+        stage('UI tests') {
+            when { expression { params.SUITE != 'api' } }
+            steps {
+                catchError(buildResult: 'FAILURE', stageResult: 'FAILURE') {
+                    bat 'npx playwright test %UI_TESTS% --project=chromium'
+                }
+            }
+            post {
+                always {
+                    publishHTML(target: [
+                        allowMissing: true,
+                        alwaysLinkToLastBuild: true,
+                        keepAll: true,
+                        reportDir: 'playwright-report',
+Page 5
+Jenkins for the Playwright Framework
+                        reportFiles: 'index.html',
+                        reportName: 'UI Report'
+                    ])
+                    archiveArtifacts artifacts: 'test-results/**', allowEmptyArchive: true
+                }
+            }
+        }
+        stage('API tests') {
+            when { expression { params.SUITE != 'ui' } }
+            steps {
+                catchError(buildResult: 'FAILURE', stageResult: 'FAILURE') {
+                    bat 'npx playwright test --project=shoppersstack-api'
+                }
+            }
+            post {
+                always {
+                    publishHTML(target: [
+                        allowMissing: true,
+                        alwaysLinkToLastBuild: true,
+                        keepAll: true,
+                        reportDir: 'playwright-report',
+                        reportFiles: 'index.html',
+                        reportName: 'API Report'
+                    ])
+                    archiveArtifacts artifacts: 'test-results/**', allowEmptyArchive: true
+                }
+            }
+        }
+    }
+}
