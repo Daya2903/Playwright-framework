@@ -9,7 +9,7 @@ export function getJsonData<T>(path: string) {
     // Parse JSON string and return data
     return JSON.parse(fileContents) as T[];
 }
-
+// POLL SCM
 //Reads CSV data from a file and returns it as an array of objects.
 export function getCsvData<T>(path: string) {
     // Read CSV file contents
