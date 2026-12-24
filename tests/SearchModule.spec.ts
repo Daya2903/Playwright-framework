@@ -12,7 +12,7 @@ const products = getCsvData<ProductData[]>(
   "./test-data/product-data.csv"
 );
 
-const selectedSearch = "jeans";
+const selectedSearch = "Jeans";
 const product = products.find((item) => item.Search === selectedSearch);
 
 if (!product) {
