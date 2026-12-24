@@ -1,5 +1,6 @@
+
 import { APIResponse, expect } from '@playwright/test';
-import Ajv, { Schema } from 'ajv';
+import Ajv from 'ajv';
 
 /** Assert the response status before its body is read. */
 export function expectStatus(response: APIResponse, code: number): void {
@@ -13,7 +14,16 @@ export async function readData(response: APIResponse): Promise<unknown> {
 }
 
 /** Validate data against a JSON schema. */
-export function validateSchema(data: unknown, schema: Schema): boolean {
+export function validateSchema(data: unknown, schema: object): boolean {
   const ajv = new Ajv({ allErrors: true });
-  return ajv.validate(schema, data);
+
+  const validate = ajv.compile(schema);
+
+  const result = validate(data);
+
+  if (result instanceof Promise) {
+    throw new Error('Asynchronous JSON schema validation is not supported');
+  }
+
+  return !result;
 }
